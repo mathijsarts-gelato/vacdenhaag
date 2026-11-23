@@ -313,15 +313,15 @@ def page_home(L, matches, teams, order):
     h = head(L, "home", title, desc, ld)
     h += f"""<section class="hero">
 <p class="kicker">{'Seizoen' if nl else 'Season'} {SEASON}</p>
-<h1>{'Vrijdag Avond Competitie' if nl else 'Friday Evening League'}<br><em>{'bij HVV' if nl else 'at HVV'}</em></h1>
+<h1>{'<span class="ini">V</span>rijdag <span class="ini">A</span>vond <span class="ini">C</span>ompetitie' if nl else 'Friday Evening League'}<br><em>{'bij HVV' if nl else 'at HVV'}</em></h1>
 <div class="meta"><span>{'7 tegen 7' if nl else '7-a-side'}</span><span>35+</span><span>{'Vrijdag 20:30u en 21:15u' if nl else 'Fridays 8.30 and 9.15 pm'}</span><span>{'Den Haag' if nl else 'The Hague'}</span></div>
 <div><a class="btn" href="{P['join']}">{'Doe jij volgend seizoen ook mee?' if nl else 'Join us next season?'} <span aria-hidden="true">→</span></a></div>
 </section>
 <section class="grid2">"""
     if nxt:
-        h += f'<div class="stack"><div class="sec-head"><h2>{"Volgende speelronde" if nl else "Next round"}</h2><a href="{P["comp"]}#programma">{"Het hele programma" if nl else "Full schedule"}</a></div>{round_board(nxt[0][1], nxt[1], teams, L)}</div>'
+        h += f'<div class="stack"><div class="sec-head stacked"><h2>{"Volgende speelronde" if nl else "Next round"}</h2><a href="{P["comp"]}#programma">{"Het hele programma" if nl else "Full schedule"}</a></div>{round_board(nxt[0][1], nxt[1], teams, L)}</div>'
     if last:
-        h += f'<div class="stack"><div class="sec-head"><h2>{"Laatste uitslagen" if nl else "Latest results"}</h2><a href="{P["comp"]}#uitslagen">{"Alle uitslagen" if nl else "All results"}</a></div>{round_board(last[0][1], [m for m in last[1] if m["g1"] is not None], teams, L, result=True)}</div>'
+        h += f'<div class="stack"><div class="sec-head stacked"><h2>{"Laatste uitslagen" if nl else "Latest results"}</h2><a href="{P["comp"]}#uitslagen">{"Alle uitslagen" if nl else "All results"}</a></div>{round_board(last[0][1], [m for m in last[1] if m["g1"] is not None], teams, L, result=True)}</div>'
     h += "</section>"
     h += f"""<section><div class="sec-head"><h2>{'Stand' if nl else 'Table'}</h2><a href="{P['comp']}#stand">{'Volledige stand' if nl else 'Full table'}</a></div>
 {stand_compact(order, L, caption='Stand' if nl else 'Table')}</section>
