@@ -236,6 +236,19 @@ def round_board(rnd, ms, teams, L, extra_cls="", result=False, all_ms=None):
     return (f'<div class="board round{extra_cls}" data-round="{esc(rnd)}"><div class="board-head"><h3>{L["round"]} {esc(rnd)}</h3>'
             f'<span>{fdate(d, L)}</span></div>{rows}{bye}</div>')
 
+def stand_compact(order, L, caption=""):
+    nl = L["lang"] == "nl"
+    heads = [("#", "Positie" if nl else "Position", "pos"), ("Team", "Team", "team"), ("G" if nl else "P", "Gespeeld" if nl else "Played", ""),
+             ("Ptn" if nl else "Pts", "Punten" if nl else "Points", "pts"), ("Saldo" if nl else "GD", "Doelsaldo" if nl else "Goal difference", "")]
+    th = "".join(f'<th scope="col" title="{esc(t)}"{f" class=\"{c}\"" if c else ""}>{esc(h)}</th>' for h, t, c in heads)
+    rows = ""
+    for x in order:
+        gd = f'+{x["gd"]}' if x["gd"] > 0 else str(x["gd"]).replace("-", "−")
+        rows += (f'<tr data-team="{esc(slug(x["team"]))}"><td class="pos">{x["pos"]}</td><td class="team">{esc(x["team"])}</td>'
+                 f'<td>{x["p"]}</td><td class="pts">{x["pts"]}</td><td>{gd}</td></tr>')
+    cap = f'<caption style="position:absolute;left:-9999px">{esc(caption)}</caption>' if caption else ""
+    return f'<div class="table-wrap"><table class="stand compact">{cap}<thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+
 def stand_table(order, L, limit=None, caption=""):
     th = "".join(f'<th scope="col" title="{esc(t)}"{" class=\"team\"" if i==1 else (" class=\"pos\"" if i==0 else "")}>{esc(h)}</th>'
                  for i, (h, t) in enumerate(zip(L["th"], L["th_title"])))
@@ -310,8 +323,8 @@ def page_home(L, matches, teams, order):
     if last:
         h += f'<div class="stack"><div class="sec-head"><h2>{"Laatste uitslagen" if nl else "Latest results"}</h2><a href="{P["comp"]}#uitslagen">{"Alle uitslagen" if nl else "All results"}</a></div>{round_board(last[0][1], [m for m in last[1] if m["g1"] is not None], teams, L, result=True)}</div>'
     h += "</section>"
-    h += f"""<section><div class="sec-head"><h2>{'Stand' if nl else 'Table'}</h2></div>
-{stand_table(order, L, caption='Stand' if nl else 'Table')}</section>
+    h += f"""<section><div class="sec-head"><h2>{'Stand' if nl else 'Table'}</h2><a href="{P['comp']}#stand">{'Volledige stand' if nl else 'Full table'}</a></div>
+{stand_compact(order, L, caption='Stand' if nl else 'Table')}</section>
 <section class="cta"><h2>{'Doe jij volgend seizoen ook mee?' if nl else 'Join us next season?'}</h2>
 <p>{'Een team van collega’s, vaders van het schoolplein, oud-teamgenoten of vrienden uit de buurt? We horen graag van teams die op vrijdagavond willen voetballen.' if nl else 'A team of colleagues, school-gate dads, former teammates or friends from the neighbourhood? We would love to hear from teams who want to play on Friday evenings.'}</p>
 <a class="btn" href="{P['join']}">{'Zo doe je mee' if nl else 'How to join'} <span aria-hidden="true">→</span></a></section>
