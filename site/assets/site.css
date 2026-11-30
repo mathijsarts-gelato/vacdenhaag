@@ -173,3 +173,7 @@ select{font:inherit;padding:.45rem .6rem;background:var(--surface);color:var(--f
 /* homepage: link onder de kop; V-A-C onderstreept in de titel */
 .sec-head.stacked{flex-direction:column;align-items:flex-start;gap:.35rem}
 h1 .ini{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:.07em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+
+/* mededeling onder de knop op de homepage: zelfde letter als de knop, zonder blok */
+.notice{margin:0;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;color:var(--navy-2);line-height:1.35}
+.notice u{text-decoration-thickness:2px;text-underline-offset:.2em}

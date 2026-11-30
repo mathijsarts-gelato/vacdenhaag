@@ -22,6 +22,9 @@ ADDRESS = {"street": "Van Hogenhoucklaan 37", "zip": "2596 TA", "city_nl": "Den 
 VENUE = "Sportpark De Diepput"
 CLUB = "Koninklijke HC&VV"
 MATCH_MIN = 30
+# Mededeling onder de knop op de homepage. Maak beide teksten leeg ("") om hem weg te halen.
+NOTICE = {"nl": 'Speelronde 9 wordt ingehaald op <u>vrijdag 18 december</u>',
+          "en": 'Round 9 will be replayed on <u>Friday 18 December</u>'}
 
 # ---------------------------------------------------------------- data
 def read_rows():
@@ -315,7 +318,7 @@ def page_home(L, matches, teams, order):
 <p class="kicker">{'Seizoen' if nl else 'Season'} {SEASON}</p>
 <h1>{'<span class="ini">V</span>rijdag <span class="ini">A</span>vond <span class="ini">C</span>ompetitie' if nl else 'Friday Evening League'}<br><em>{'bij HVV' if nl else 'at HVV'}</em></h1>
 <div class="meta"><span>{'7 tegen 7' if nl else '7-a-side'}</span><span>35+</span><span>{'Vrijdag 20:30u en 21:15u' if nl else 'Fridays 8.30 and 9.15 pm'}</span><span>{'Den Haag' if nl else 'The Hague'}</span></div>
-<div><a class="btn" href="{P['join']}">{'Doe jij volgend seizoen ook mee?' if nl else 'Join us next season?'} <span aria-hidden="true">→</span></a></div>
+<div><a class="btn" href="{P['join']}">{'Doe jij volgend seizoen ook mee?' if nl else 'Join us next season?'} <span aria-hidden="true">→</span></a></div>{f'<p class="notice">{NOTICE[L["lang"]]}</p>' if NOTICE.get(L["lang"]) else ""}
 </section>
 <section class="grid2">"""
     if nxt:
