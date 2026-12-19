@@ -23,8 +23,8 @@ VENUE = "Sportpark De Diepput"
 CLUB = "Koninklijke HC&VV"
 MATCH_MIN = 30
 # Mededeling onder de knop op de homepage. Maak beide teksten leeg ("") om hem weg te halen.
-NOTICE = {"nl": 'Speelronde 9 wordt ingehaald op <u>vrijdag 18 december</u>',
-          "en": 'Round 9 will be replayed on <u>Friday 18 December</u>'}
+NOTICE = {"nl": 'Na de jaarwisseling volgt het nieuwe speelschema!',
+          "en": 'The new schedule will follow after the New Year!'}
 
 # ---------------------------------------------------------------- data
 def read_rows():
