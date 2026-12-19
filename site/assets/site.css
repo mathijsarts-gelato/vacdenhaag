@@ -177,3 +177,5 @@ h1 .ini{text-decoration:underline;text-decoration-color:var(--brass);text-decora
 /* mededeling onder de knop op de homepage: zelfde letter als de knop, zonder blok */
 .notice{margin:0;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;color:var(--navy-2);line-height:1.35}
 .notice u{text-decoration-thickness:2px;text-underline-offset:.2em}
+/* dikke streep onder plek 6: grens tussen Champions League en Europa League */
+.stand tbody tr:nth-child(6) td{border-bottom:3px solid var(--brass)}
